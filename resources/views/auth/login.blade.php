@@ -1,0 +1,5 @@
+@extends('layouts.public')
+@section('title','Admin Login — CONCERTIFY')
+@section('content')
+<section class="mx-auto max-w-md px-5 py-24"><div class="rounded-3xl border border-blue-light bg-white p-8"><h1 class="text-3xl font-extrabold">Admin Login</h1><p class="mt-2 text-sm text-zinc-500">Masuk untuk mengelola CONCERTIFY.</p><form method="POST" action="{{ route('admin.login') }}" class="mt-8 space-y-5">@csrf<label class="block"><span class="mb-2 block text-sm text-zinc-400">Email</span><input type="email" name="email" value="{{ old('email') }}" required class="w-full rounded-xl border border-blue-light bg-blue-light px-4 py-3 text-zinc-900"></label><label class="block"><span class="mb-2 block text-sm text-zinc-400">Password</span><input type="password" name="password" required class="w-full rounded-xl border border-blue-light bg-blue-light px-4 py-3 text-zinc-900"></label>@if($errors->any())<p class="text-sm text-red-400">{{ $errors->first() }}</p>@endif<button class="w-full rounded-xl bg-violet-500 py-4 font-extrabold text-white">Masuk Dashboard</button></form></div></section>
+@endsection
