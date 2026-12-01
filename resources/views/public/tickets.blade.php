@@ -21,9 +21,12 @@
         @foreach($registration->tickets as $ticket)
             <article style="animation-delay: {{ min($loop->index * 70, 350) }}ms" class="ticket-card ui-card-enter overflow-hidden rounded-3xl border border-violet-300/15 bg-white text-ink shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:shadow-violet-950/20 motion-reduce:transform-none motion-reduce:transition-none">
                 <div class="border-b border-dashed border-zinc-300 bg-gradient-to-r from-violet-50 to-white p-5 sm:p-6">
-                    <p class="text-xs font-extrabold tracking-[.16em] text-violet-700">● CONCERTIFY — E-TICKET</p>
+                    <div class="inline-flex items-center gap-2">
+                        <img src="{{ asset('concertify-mark.svg') }}" alt="" class="h-8 w-8">
+                        <span class="text-xs font-extrabold tracking-[.16em] text-violet-700">CONCERTIFY <span class="text-zinc-500">— E-TICKET</span></span>
+                    </div>
                     <h2 class="mt-3 text-2xl font-extrabold">{{ $registration->event->name }}</h2>
-                    <p class="mt-2 text-sm text-zinc-600">{{ $registration->event->starts_at->format('d F Y · H:i') }} · {{ $registration->event->location }}</p>
+                    <p class="mt-2 text-sm text-zinc-600">{{ $registration->event->starts_at->format('d F Y · H:i') }} WIB · {{ $registration->event->location }}</p>
                 </div>
                 <div class="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
                     <div class="flex h-28 w-28 shrink-0 self-center items-center justify-center overflow-hidden rounded-xl border border-violet-100 bg-white sm:h-32 sm:w-32">

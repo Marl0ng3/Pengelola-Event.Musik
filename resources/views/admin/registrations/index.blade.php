@@ -68,7 +68,7 @@
                 <div class="min-w-0 rounded-xl border border-blue-light bg-blue-light p-3 transition-colors duration-300 group-hover:border-violet-300">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Event</p>
                     <p class="mt-2 break-words text-sm font-bold text-zinc-100">{{ $registration->event->name }}</p>
-                    <p class="mt-1 text-xs text-zinc-400">{{ $registration->event->starts_at->format('d M Y') }}</p>
+                    <p class="mt-1 text-xs text-zinc-400">{{ $registration->event->starts_at->format('d M Y · H:i') }} WIB</p>
                 </div>
                 <div class="min-w-0 rounded-xl border border-blue-light bg-blue-light p-3 transition-colors duration-300 group-hover:border-violet-300">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Kategori Tiket</p>

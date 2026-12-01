@@ -3,22 +3,14 @@
 @section('content')
 <main class="mx-auto max-w-7xl px-5 py-10 md:py-16">
     <div class="grid items-stretch gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
-        <div class="group relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-violet-200/15 bg-gradient-to-br from-violet-700 via-violet-950 to-ink p-6 shadow-2xl shadow-violet-950/20 sm:p-8 lg:min-h-[480px]">
-            @if($event->poster)
-                <img src="{{ asset('storage/'.$event->poster) }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-            @else
-                <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
-                    <div class="absolute -right-12 top-10 h-64 w-64 rounded-full border border-violet-100/15"></div>
-                    <div class="absolute -right-2 top-20 h-48 w-48 rounded-full border border-violet-100/10"></div>
-                    <div class="absolute bottom-8 left-1/4 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl"></div>
-                </div>
-            @endif
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-violet-950/10"></div>
-            <span class="relative w-fit rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-md">{{ strtoupper($event->category) }}</span>
+        <div class="group relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-white/25 bg-[#142D3B] p-6 shadow-2xl shadow-[#142D3B]/20 sm:p-8 lg:min-h-[480px]">
+            <img src="{{ $event->poster_url }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <div aria-hidden="true" class="absolute inset-0 bg-[#102634]/45 transition-colors duration-300 group-hover:bg-[#102634]/55"></div>
+            <span class="relative w-fit rounded-full border border-white/25 bg-[#102634]/75 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-md">{{ strtoupper($event->category) }}</span>
             <div class="relative">
-                <p class="text-sm font-semibold text-violet-200">{{ $event->organizer }}</p>
-                <h1 class="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">{{ $event->name }}</h1>
-                <p class="mt-4 text-sm text-zinc-300">{{ $event->starts_at->format('d M Y · H:i') }} WIB</p>
+                <p class="text-sm font-semibold text-[#A8F0FF]">{{ $event->organizer }}</p>
+                <h1 class="mt-3 text-4xl font-extrabold leading-tight text-white sm:text-5xl">{{ $event->name }}</h1>
+                <p class="mt-4 text-sm font-medium text-white/85">{{ $event->starts_at->format('d M Y · H:i') }} WIB</p>
             </div>
         </div>
         <div class="flex flex-col justify-center py-2">
@@ -119,7 +111,7 @@ async function updateSeatAvailability() {
         }
 
         document.querySelector('[data-seat-update-status]').textContent =
-            `Diperbarui ${new Date().toLocaleTimeString('id-ID')}`;
+            `Diperbarui ${new Date().toLocaleTimeString('id-ID', {timeZone: 'Asia/Jakarta', hour12: false})} WIB`;
     } catch (error) {
         document.querySelector('[data-seat-update-status]').textContent =
             'Pembaruan gagal. Menampilkan data terakhir yang tersedia.';

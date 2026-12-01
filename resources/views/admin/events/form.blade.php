@@ -14,8 +14,8 @@
         <label><span class="mb-2 block text-sm text-zinc-400">Kategori</span><input name="category" value="{{ old('category',$event->category) }}" required class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900"></label>
     </div>
     <div class="grid gap-5 md:grid-cols-3">
-        <label><span class="mb-2 block text-sm text-zinc-400">Mulai</span><input type="datetime-local" name="starts_at" value="{{ old('starts_at',isset($event->starts_at)?$event->starts_at->format('Y-m-d\TH:i'):'') }}" required class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900"></label>
-        <label><span class="mb-2 block text-sm text-zinc-400">Selesai</span><input type="datetime-local" name="ends_at" value="{{ old('ends_at',isset($event->ends_at)&&$event->ends_at?$event->ends_at->format('Y-m-d\TH:i'):'') }}" class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900"></label>
+        <label><span class="mb-2 block text-sm text-zinc-400">Mulai (WIB)</span><input type="datetime-local" name="starts_at" value="{{ old('starts_at',isset($event->starts_at)?$event->starts_at->format('Y-m-d\TH:i'):'') }}" required class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900"></label>
+        <label><span class="mb-2 block text-sm text-zinc-400">Selesai (WIB)</span><input type="datetime-local" name="ends_at" value="{{ old('ends_at',isset($event->ends_at)&&$event->ends_at?$event->ends_at->format('Y-m-d\TH:i'):'') }}" class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900"></label>
         <label><span class="mb-2 block text-sm text-zinc-400">Status</span><select name="status" class="w-full rounded-xl border border-blue-light bg-white px-4 py-3 text-zinc-900">@foreach(['draft','published','ongoing','completed','cancelled'] as $status)<option value="{{ $status }}" @selected(old('status',$event->status)===$status)>{{ ucfirst($status) }}</option>@endforeach</select></label>
     </div>
     <label><span class="mb-2 block text-sm text-zinc-400">Poster</span><input type="file" name="poster" accept="image/*" class="w-full"></label>

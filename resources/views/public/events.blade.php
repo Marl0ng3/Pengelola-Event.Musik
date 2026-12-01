@@ -38,24 +38,20 @@
 
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($events as $event)
-            <a href="{{ route('events.show',$event->slug) }}" style="animation-delay: {{ min($loop->index * 65, 390) }}ms" class="ui-card-enter group overflow-hidden rounded-2xl border border-white/[.08] bg-ink transition duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-xl hover:shadow-violet-950/20">
-                <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-violet-700/80 via-violet-950 to-ink">
-                    @if($event->poster)
-                        <img src="{{ asset('storage/'.$event->poster) }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                    @else
-                        <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(0,171,228,.22),transparent_35%)]"></div>
-                    @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent"></div>
-                    <span class="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{{ $event->category }}</span>
-                    <span class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100" aria-hidden="true">↗</span>
+            <a href="{{ route('events.show',$event->slug) }}" style="animation-delay: {{ min($loop->index * 65, 390) }}ms" class="ui-card-enter group overflow-hidden rounded-2xl border border-[#D7E3EC] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#00ABE4]/60 hover:shadow-xl hover:shadow-[#142D3B]/10">
+                <div class="relative aspect-[16/10] overflow-hidden bg-[#142D3B]">
+                    <img src="{{ $event->poster_url }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div aria-hidden="true" class="absolute inset-0 bg-[#102634]/10 transition-colors duration-300 group-hover:bg-[#102634]/20"></div>
+                    <span class="absolute bottom-4 left-4 rounded-full border border-white/25 bg-[#102634]/75 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{{ $event->category }}</span>
+                    <span class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#102634]/70 text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100" aria-hidden="true">↗</span>
                 </div>
                 <div class="p-5">
-                    <p class="text-xs font-bold tracking-wide text-violet-300">{{ $event->starts_at->format('d M Y · H:i') }}</p>
-                    <h2 class="mt-2 text-lg font-extrabold leading-snug text-white transition group-hover:text-violet-100">{{ $event->name }}</h2>
-                    <p class="mt-2 text-sm text-zinc-400">{{ $event->location }}</p>
-                    <div class="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 text-sm">
-                        <span class="text-zinc-500">Lihat detail event</span>
-                        <span class="text-violet-300 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                    <p class="text-xs font-bold tracking-wide text-[#006F95]">{{ $event->starts_at->format('d M Y · H:i') }} WIB</p>
+                    <h2 class="mt-2 text-lg font-extrabold leading-snug text-zinc-900 transition group-hover:text-[#006F95]">{{ $event->name }}</h2>
+                    <p class="mt-2 text-sm text-zinc-600">{{ $event->location }}</p>
+                    <div class="mt-5 flex items-center justify-between border-t border-zinc-300 pt-4 text-sm">
+                        <span class="text-zinc-600">Lihat detail event</span>
+                        <span class="text-[#006F95] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                     </div>
                 </div>
             </a>

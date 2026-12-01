@@ -10,7 +10,8 @@
         header,section,footer{padding:24px}
         header{border-bottom:1px dashed #00ABE4}
         h1{margin:12px 0;font-size:26px}
-        .brand{color:#00ABE4;font-weight:800;letter-spacing:2px}
+        .brand{display:flex;align-items:center;gap:10px;color:#00ABE4;font-size:13px;font-weight:800;letter-spacing:2px}
+        .brand img{width:38px;height:38px}
         .details{display:grid;grid-template-columns:1fr 1fr;gap:18px}
         .label{margin-bottom:5px;color:#526B7A;font-size:12px}
         .value{font-weight:700}
@@ -24,9 +25,9 @@
 <body>
 <article>
     <header>
-        <div class="brand">● CONCERTIFY — E-TICKET</div>
+        <div class="brand"><img src="{{ asset('concertify-mark.svg') }}" alt=""> CONCERTIFY — E-TICKET</div>
         <h1>{{ $ticket->event->name }}</h1>
-        <p>{{ $ticket->event->starts_at->format('d F Y · H:i') }} · {{ $ticket->event->location }}</p>
+        <p>{{ $ticket->event->starts_at->format('d F Y · H:i') }} WIB · {{ $ticket->event->location }}</p>
     </header>
     <section>
         <div class="details">

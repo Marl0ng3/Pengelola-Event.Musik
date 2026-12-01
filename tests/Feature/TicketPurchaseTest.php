@@ -117,6 +117,48 @@ class TicketPurchaseTest extends TestCase
         $this->assertSame(0, $this->category->fresh()->sold);
     }
 
+    public function test_registration_limit_is_ten_tickets_per_email_for_each_event(): void
+    {
+        $email = 'ticket-limit@example.com';
+        $this->get(route('registrations.create', [$this->event->slug, $this->category->id]))
+            ->assertOk()
+            ->assertSee('Maksimal 10 tiket per email untuk satu event');
+
+        $this->registerTickets(7, $email);
+        $this->registerTickets(3, $email);
+
+        $this->from(route('registrations.create', [$this->event->slug, $this->category->id]))
+            ->post(route('registrations.store', $this->event->slug), [
+                'name' => 'Pengunjung Test',
+                'email' => $email,
+                'phone' => '08123456789',
+                'ticket_category_id' => $this->category->id,
+                'quantity' => 1,
+            ])
+            ->assertRedirect()
+            ->assertSessionHasErrors('quantity');
+
+        $this->assertSame(10, Ticket::where('event_id', $this->event->id)->whereIn('status', ['active', 'used'])->count());
+        $this->assertSame(10, $this->category->fresh()->sold);
+    }
+
+    public function test_registration_cannot_request_more_than_ten_tickets_at_once(): void
+    {
+        $this->from(route('registrations.create', [$this->event->slug, $this->category->id]))
+            ->post(route('registrations.store', $this->event->slug), [
+                'name' => 'Pengunjung Test',
+                'email' => 'too-many@example.com',
+                'phone' => '08123456789',
+                'ticket_category_id' => $this->category->id,
+                'quantity' => 11,
+            ])
+            ->assertRedirect()
+            ->assertSessionHasErrors('quantity');
+
+        $this->assertDatabaseCount('registrations', 0);
+        $this->assertDatabaseCount('tickets', 0);
+    }
+
     public function test_check_in_is_valid_once_and_reports_category_and_seat_on_reuse(): void
     {
         $registration = $this->registerTickets(1);
@@ -148,6 +190,22 @@ class TicketPurchaseTest extends TestCase
             ->assertSessionHasErrors('registration');
         $this->assertSame('active', $registration->fresh()->status);
         $this->assertSame(1, $this->category->fresh()->sold);
+    }
+
+    public function test_generating_scanner_redirects_directly_to_scanner_page(): void
+    {
+        $response = $this->actingAs(Admin::firstOrFail(), 'admin')
+            ->post(route('admin.scanners.generate', $this->event));
+
+        $response->assertRedirect();
+        $redirectUrl = $response->headers->get('Location');
+        $token = basename(parse_url($redirectUrl, PHP_URL_PATH));
+
+        $this->assertSame(route('scanner.show', $token), $redirectUrl);
+        $this->get(route('scanner.show', $token))
+            ->assertOk()
+            ->assertSee($this->event->name)
+            ->assertSee(route('admin.scanners'), false);
     }
 
     public function test_cancelling_registration_releases_seat_for_reuse(): void
@@ -265,6 +323,8 @@ class TicketPurchaseTest extends TestCase
             ->assertOk()
             ->assertSee('Seat Tersedia')
             ->assertSee('Seat Terisi')
+            ->assertSee('Mingguan')
+            ->assertSee('Bulanan')
             ->assertSee('CATEGORY 1');
         $this->get(route('admin.settings'))->assertOk()->assertSee('Email konfirmasi aktif');
     }
@@ -277,6 +337,51 @@ class TicketPurchaseTest extends TestCase
             ->assertOk()
             ->assertSee('data-seat-available>3</span>', false)
             ->assertSee('75</span>% tersedia', false);
+    }
+
+    public function test_events_without_uploaded_posters_use_different_default_photos(): void
+    {
+        $secondEvent = Event::create([
+            'admin_id' => $this->event->admin_id,
+            'name' => 'Another Live Event',
+            'slug' => 'another-live-event',
+            'description' => 'Another test event',
+            'organizer' => 'CONCERTIFY',
+            'location' => 'Surabaya',
+            'category' => 'Electronic',
+            'starts_at' => now()->addDays(20),
+            'status' => 'published',
+        ]);
+
+        $this->assertNotSame($this->event->poster_url, $secondEvent->poster_url);
+        $this->get(route('events.index'))
+            ->assertOk()
+            ->assertSee($this->event->poster_url)
+            ->assertSee($secondEvent->poster_url);
+        $this->get(route('events.show', $this->event->slug))
+            ->assertOk()
+            ->assertSee($this->event->poster_url);
+    }
+
+    public function test_homepage_featured_carousel_includes_all_upcoming_events(): void
+    {
+        Event::create([
+            'admin_id' => $this->event->admin_id,
+            'name' => 'Another Live Event',
+            'slug' => 'another-live-event',
+            'description' => 'Another test event',
+            'organizer' => 'CONCERTIFY',
+            'location' => 'Surabaya',
+            'category' => 'Electronic',
+            'starts_at' => now()->addDays(20),
+            'status' => 'published',
+        ]);
+
+        $response = $this->get(route('home'))->assertOk();
+
+        $this->assertSame(2, substr_count($response->getContent(), 'data-event-slide href='));
+        $response->assertSee('Purchase Test Live')
+            ->assertSee('Another Live Event');
     }
 
     public function test_seat_availability_endpoint_returns_fresh_counts_after_registration(): void

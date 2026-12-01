@@ -8,7 +8,7 @@
         <tbody>
             @foreach($checkIns as $checkIn)
                 <tr class="border-t border-blue-light">
-                    <td class="p-5">{{ $checkIn->checked_in_at->format('d M Y · H:i:s') }}</td>
+                    <td class="p-5">{{ $checkIn->checked_in_at->format('d M Y · H:i:s') }} WIB</td>
                     <td>{{ $checkIn->ticket->attendee->name }}</td>
                     <td>{{ $checkIn->ticket->event->name }}</td>
                     <td>{{ $checkIn->ticket->ticketCategory->name }}</td>

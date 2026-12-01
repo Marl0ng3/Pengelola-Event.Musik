@@ -21,6 +21,15 @@ class ConcertifySeeder extends Seeder
             ['Midnight Echoes Live', 'Gelora Bung Karno, Jakarta', 'Pop', 'Neon Aura Presents — malam penuh cahaya dan energi dengan Midnight Echoes Live.'],
             ['Electric Waves 2026', 'Puri Arena, Surabaya', 'Electronic', 'Festival elektronik terbesar dengan line-up DJ nasional dan internasional.'],
             ['Indie Sunset Festival', 'Lapangan Puputan, Bali', 'Indie', 'Nikmati musik indie sambil menyaksikan matahari terbenam di Bali.'],
+            ['Ruang Nada: Festival Musik Senja', 'Lapangan Gasibu, Bandung', 'Pop & Indie', 'Satu malam penuh musik pop dan indie dari musisi lokal, dengan suasana senja di jantung Kota Bandung.'],
+            ['Aksara Nada: Pop Night', 'Taman Ismail Marzuki, Jakarta', 'Pop', 'Malam musik pop dengan penampilan musisi pilihan dan pengalaman panggung yang intim.'],
+            ['Neon Pulse: Electronic Festival', 'Jatim Expo, Surabaya', 'Electronic', 'Nikmati set DJ dan visual panggung penuh energi dalam festival musik elektronik semalam.'],
+            ['Suara Selatan: Indie Showcase', 'Lapangan Puputan, Denpasar', 'Indie', 'Panggung terbuka untuk karya indie dan talenta lokal dalam suasana Bali yang hangat.'],
+            ['Jazz di Tepi Kota', 'Taman Film, Bandung', 'Jazz', 'Pertunjukan jazz santai dengan kolaborasi musisi lokal di ruang terbuka Kota Bandung.'],
+            ['Ritme Nusantara Live', 'Lapangan Merdeka, Medan', 'World Music', 'Perayaan musik Nusantara yang memadukan bunyi tradisional dan aransemen modern.'],
+            ['Acoustic Under the Stars', 'Taman Mini Indonesia Indah, Jakarta', 'Acoustic', 'Nikmati lagu-lagu akustik dan suasana malam yang nyaman bersama musisi favorit.'],
+            ['Nada Purnama: Live Session', 'Candi Prambanan, Yogyakarta', 'Pop', 'Sesi musik live dengan lagu-lagu pilihan dan latar malam yang istimewa di Yogyakarta.'],
+            ['Gema Kota: Rock Festival', 'Lapangan Banteng, Jakarta', 'Rock', 'Festival rock dengan penampilan band lokal dan energi panggung sepanjang malam.'],
         ];
 
         foreach ($events as $i => [$name, $location, $category, $description]) {

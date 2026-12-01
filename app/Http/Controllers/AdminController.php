@@ -33,16 +33,31 @@ class AdminController extends Controller
         $categoryStats = TicketCategory::with('event')->orderBy('event_id')->orderBy('id')->get();
         $recentEvents = Event::latest()->take(5)->get();
         $recentRegistrations = Registration::with(['attendee', 'event', 'ticketCategory'])->latest()->take(5)->get();
-        $registrationChart = collect(range(29, 0))->map(function ($days) {
-            $date = now()->subDays($days)->startOfDay();
+        $today = now();
+        $weekdays = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        $weeklyRegistrationChart = collect(range(6, 0))->map(function ($days) use ($today, $weekdays) {
+            $date = $today->copy()->subDays($days)->startOfDay();
 
             return [
-                'day' => $date->format('d'),
+                'label' => $weekdays[$date->dayOfWeek].' '.$date->format('d/m'),
                 'total' => Registration::where('status', 'active')->whereDate('created_at', $date->toDateString())->count(),
             ];
         });
+        $monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        $monthlyRegistrationChart = collect(range(11, 0))->map(function ($months) use ($today, $monthNames) {
+            $month = $today->copy()->startOfMonth()->subMonths($months);
+            $nextMonth = $month->copy()->addMonth();
 
-        return view('admin.dashboard', compact('stats', 'categoryStats', 'recentEvents', 'recentRegistrations', 'registrationChart'));
+            return [
+                'label' => $monthNames[$month->month - 1].' '.$month->format('Y'),
+                'total' => Registration::where('status', 'active')
+                    ->where('created_at', '>=', $month)
+                    ->where('created_at', '<', $nextMonth)
+                    ->count(),
+            ];
+        });
+
+        return view('admin.dashboard', compact('stats', 'categoryStats', 'recentEvents', 'recentRegistrations', 'weeklyRegistrationChart', 'monthlyRegistrationChart'));
     }
 
     public function events()
@@ -362,7 +377,7 @@ class AdminController extends Controller
     {
         $request->validate(['expires_at' => 'nullable|date|after:now']);
         $token = bin2hex(random_bytes(32));
-        $link = ScannerLink::create([
+        ScannerLink::create([
             'event_id' => $event->id,
             'admin_id' => Auth::guard('admin')->id(),
             'token_hash' => hash('sha256', $token),
@@ -370,7 +385,7 @@ class AdminController extends Controller
             'is_active' => true,
         ]);
 
-        return back()->with(['scanner_url' => route('scanner.show', $token), 'scanner_created' => $link->id]);
+        return redirect()->route('scanner.show', $token);
     }
 
     public function scannerToggle(ScannerLink $link)

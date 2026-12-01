@@ -3,7 +3,7 @@
         <h1 style="color:#00ABE4">CONCERTIFY — E-TICKET</h1>
         <h2>Pendaftaran Anda berhasil</h2>
         <p>Halo {{ $registration->attendee->name }}, tiket untuk <strong>{{ $registration->event->name }}</strong> sudah terbit.</p>
-        <p style="color:#526B7A">{{ $registration->event->starts_at->format('d M Y · H:i') }} · {{ $registration->event->location }}</p>
+        <p style="color:#526B7A">{{ $registration->event->starts_at->format('d M Y · H:i') }} WIB · {{ $registration->event->location }}</p>
         <p>Kode registrasi: <strong>{{ $registration->code }}</strong></p>
 
         @foreach($registration->tickets as $ticket)

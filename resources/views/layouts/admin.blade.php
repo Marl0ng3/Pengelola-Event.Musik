@@ -4,13 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title','Admin — CONCERTIFY')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('concertify-mark.svg') }}">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
 <body class="bg-blue-light text-zinc-900" style="font-family:'Manrope',sans-serif">
 <div class="flex min-h-screen">
     <aside class="fixed inset-y-0 left-0 z-40 w-64 border-r border-blue-light bg-white p-5 max-md:hidden">
-        <a href="{{ route('admin.dashboard') }}" class="block text-lg font-extrabold"><span class="text-violet-400">●</span> CONCERTIFY</a>
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
+            <img src="{{ asset('concertify-mark.svg') }}" alt="" class="h-10 w-10">
+            <span class="flex flex-col">
+                <span class="text-sm font-extrabold tracking-[.13em] text-zinc-900">CONCERTIFY</span>
+                <span class="mt-0.5 text-[9px] font-bold tracking-[.18em] text-bright-blue">EVENT MANAGER</span>
+            </span>
+        </a>
         <nav class="mt-10 space-y-2 text-sm text-zinc-400">
             <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-4 py-3 transition hover:bg-blue-light {{ request()->routeIs('admin.dashboard') ? 'bg-blue-light text-bright-blue' : '' }}">⌂ Dashboard</a>
             <a href="{{ route('admin.events') }}" class="block rounded-lg px-4 py-3 transition hover:bg-blue-light {{ request()->routeIs('admin.events*') ? 'bg-blue-light text-bright-blue' : '' }}">◫ Kelola Event</a>

@@ -9,6 +9,8 @@
     <style>
         body{margin:0;background:#E9F1FA;color:#142D3B;font-family:Arial,sans-serif}
         main{max-width:480px;margin:auto;padding:16px}
+        .back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:10px 14px;border:1px solid #C7D8E5;border-radius:10px;background:#FFFFFF;color:#142D3B;font-size:14px;font-weight:bold;text-decoration:none}
+        .back-link:hover{background:#E9F1FA;border-color:#00ABE4}
         .head{display:flex;justify-content:space-between;gap:12px}
         .count{color:#526B7A;font-weight:bold;text-align:right}
         #reader{border:1px solid #00ABE4!important;border-radius:16px;overflow:hidden;background:#FFFFFF}
@@ -16,14 +18,15 @@
         .manual{display:flex;gap:8px}
         .manual input{min-width:0;flex:1;padding:14px;border-radius:10px;border:1px solid #00ABE4;background:#FFFFFF;color:#142D3B}
         .manual button{border:0;border-radius:10px;background:#00ABE4;color:#FFFFFF;padding:0 16px;font-weight:bold}
-        .result{display:none;margin-top:16px;padding:16px;border-radius:12px}
+        .result{display:none;margin-top:16px;padding:16px;border-radius:12px;color:#142D3B;line-height:1.55}
         .VALID{background:#E9F1FA;border:1px solid #00ABE4}
-        .ALREADY_USED,.EXPIRED,.CANCELLED,.INVALID{background:#450a0a;border:1px solid #ef4444}
+        .ALREADY_USED,.EXPIRED,.CANCELLED,.INVALID{background:#450a0a;border:1px solid #ef4444;color:#FFFFFF}
         .result p{margin:8px 0}
     </style>
 </head>
 <body>
 <main>
+    <a class="back-link" href="{{ route('admin.scanners') }}"><span aria-hidden="true">←</span> Kembali ke Admin</a>
     <div class="head">
         <div><small>CONCERTIFY SCANNER</small><h2>{{ $link->event->name }}</h2></div>
         <div class="count"><span id="count">{{ $checkedIn }}</span><br><small>CHECK-IN</small></div>
@@ -80,7 +83,7 @@ async function validate(code) {
             addDetail(box, 'Kategori', result.data.category);
             addDetail(box, 'Seat', result.data.seat);
             addDetail(box, 'Status Check-in', result.code === 'VALID' ? 'Berhasil' : 'Sudah digunakan');
-            addDetail(box, 'Check-in sebelumnya', result.data.checked_in_at);
+            addDetail(box, 'Check-in sebelumnya (WIB)', result.data.checked_in_at);
         }
 
         if (result.code === 'VALID') {

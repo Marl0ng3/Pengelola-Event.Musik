@@ -40,8 +40,8 @@
                 </label>
                 <label class="block">
                     <span class="mb-2 block text-sm font-semibold text-zinc-300">Jumlah tiket</span>
-                    <input id="qty" type="number" name="quantity" value="{{ old('quantity',1) }}" min="1" max="{{ $category->remaining }}" required class="w-full rounded-xl border border-blue-light bg-blue-light px-4 py-3 text-sm text-zinc-900 outline-none transition focus:border-violet-400/50 focus:ring-4 focus:ring-violet-500/10">
-                    <span class="mt-2 block text-xs text-zinc-500">Maksimal {{ $category->remaining }} seat tersedia.</span>
+                    <input id="qty" type="number" name="quantity" value="{{ old('quantity',1) }}" min="1" max="{{ min(10, $category->remaining) }}" required class="w-full rounded-xl border border-blue-light bg-blue-light px-4 py-3 text-sm text-zinc-900 outline-none transition focus:border-violet-400/50 focus:ring-4 focus:ring-violet-500/10">
+                    <span class="mt-2 block text-xs text-zinc-600">Maksimal 10 tiket per email untuk satu event. Seat tersedia: {{ $category->remaining }}.</span>
                 </label>
             </div>
             <button class="mt-7 w-full rounded-xl bg-violet-500 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-violet-950/30 transition duration-200 hover:-translate-y-0.5 hover:bg-violet-400">Konfirmasi Registrasi <span class="ml-1" aria-hidden="true">→</span></button>
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <h2 class="mt-6 text-xl font-extrabold leading-snug">{{ $event->name }}</h2>
-            <p class="mt-2 text-sm text-zinc-400">{{ $event->starts_at->format('d M Y · H:i') }} · {{ $event->location }}</p>
+            <p class="mt-2 text-sm text-zinc-400">{{ $event->starts_at->format('d M Y · H:i') }} WIB · {{ $event->location }}</p>
             <div class="mt-6 space-y-4 border-t border-blue-light pt-5 text-sm">
                 <div class="flex items-center justify-between gap-4"><span class="text-zinc-500">Kategori</span><strong class="text-right">{{ $category->name }}</strong></div>
                 <div class="flex items-center justify-between gap-4"><span class="text-zinc-500">Seat tersedia</span><strong>{{ $category->remaining }} / {{ $category->quota }}</strong></div>

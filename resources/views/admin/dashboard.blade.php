@@ -20,7 +20,14 @@
 
 <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_350px]">
     <div class="rounded-2xl border border-blue-light bg-white p-5">
-        <div class="mb-5 flex justify-between"><h2 class="font-bold">Registrasi 30 Hari</h2><span class="text-xs text-zinc-500">Jumlah registrasi</span></div>
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-bold">Analitik Registrasi</h2>
+            <div class="flex items-center gap-1 rounded-xl border border-blue-light p-1" role="group" aria-label="Periode analitik registrasi">
+                <button type="button" class="chart-period rounded-lg px-3 py-2 text-xs font-bold transition" data-chart-period="weekly" aria-pressed="true">Mingguan</button>
+                <button type="button" class="chart-period rounded-lg px-3 py-2 text-xs font-bold transition" data-chart-period="monthly" aria-pressed="false">Bulanan</button>
+            </div>
+        </div>
+        <p id="registrationChartDescription" class="mb-3 text-xs text-zinc-600">Jumlah registrasi per hari dalam 7 hari terakhir</p>
         <canvas id="registrationChart" height="180"></canvas>
     </div>
     <div class="rounded-2xl border border-blue-light bg-white p-5">
@@ -29,7 +36,7 @@
             @foreach($recentEvents as $event)
                 <div class="border-b border-blue-light pb-4">
                     <p class="font-bold">{{ $event->name }}</p>
-                    <p class="mt-1 text-xs text-zinc-500">{{ $event->starts_at->format('d M Y') }} · {{ ucfirst($event->status) }}</p>
+                    <p class="mt-1 text-xs text-zinc-500">{{ $event->starts_at->format('d M Y · H:i') }} WIB · {{ ucfirst($event->status) }}</p>
                 </div>
             @endforeach
         </div>
@@ -65,13 +72,43 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-new Chart(document.getElementById('registrationChart'), {
+const chartPeriods = {
+    weekly: {
+        labels: @json($weeklyRegistrationChart->pluck('label')),
+        totals: @json($weeklyRegistrationChart->pluck('total'))
+    },
+    monthly: {
+        labels: @json($monthlyRegistrationChart->pluck('label')),
+        totals: @json($monthlyRegistrationChart->pluck('total'))
+    }
+};
+const registrationChart = new Chart(document.getElementById('registrationChart'), {
     type: 'line',
     data: {
-        labels: @json($registrationChart->pluck('day')),
-        datasets: [{data: @json($registrationChart->pluck('total')), borderColor: '#00ABE4', backgroundColor: 'rgba(0,171,228,.16)', fill: true, tension: .35}]
+        labels: chartPeriods.weekly.labels,
+        datasets: [{label: 'Registrasi', data: chartPeriods.weekly.totals, borderColor: '#00ABE4', backgroundColor: 'rgba(0,171,228,.16)', fill: true, tension: .35}]
     },
     options: {plugins: {legend: {display: false}}, scales: {x: {ticks: {color: '#526B7A'}, grid: {display: false}}, y: {ticks: {color: '#526B7A'}, grid: {color: 'rgba(0,171,228,.12)'}}}}
 });
+document.querySelectorAll('[data-chart-period]').forEach(button => {
+    button.addEventListener('click', () => {
+        const period = button.dataset.chartPeriod;
+        registrationChart.data.labels = chartPeriods[period].labels;
+        registrationChart.data.datasets[0].data = chartPeriods[period].totals;
+        registrationChart.update();
+        document.querySelectorAll('[data-chart-period]').forEach(periodButton => {
+            periodButton.setAttribute('aria-pressed', String(periodButton === button));
+        });
+        document.getElementById('registrationChartDescription').textContent =
+            period === 'weekly'
+                ? 'Jumlah registrasi per hari dalam 7 hari terakhir'
+                : 'Jumlah registrasi per bulan dalam 12 bulan terakhir';
+    });
+});
 </script>
+<style>
+.chart-period[aria-pressed="true"]{background:#006F95;color:#FFFFFF}
+.chart-period[aria-pressed="false"]{background:transparent;color:#3F5B6E}
+.chart-period[aria-pressed="false"]:hover{background:#E9F1FA}
+</style>
 @endsection

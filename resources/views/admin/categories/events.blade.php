@@ -15,7 +15,7 @@
                 <span class="rounded-full border border-blue-light px-3 py-1 text-xs text-zinc-300">{{ ucfirst($event->status) }}</span>
             </div>
             <h2 class="mt-5 text-lg font-extrabold group-hover:text-violet-200">{{ $event->name }}</h2>
-            <p class="mt-1 text-sm text-zinc-400">{{ $event->starts_at->format('d M Y') }} · {{ $event->location }}</p>
+            <p class="mt-1 text-sm text-zinc-400">{{ $event->starts_at->format('d M Y · H:i') }} WIB · {{ $event->location }}</p>
             <div class="mt-6 flex items-end justify-between border-t border-blue-light pt-4">
                 <p class="text-sm text-zinc-400"><strong class="text-zinc-900">{{ $event->ticket_categories_count }}</strong> kategori tiket</p>
                 <span class="text-sm font-bold text-violet-300">Atur kategori <span aria-hidden="true">→</span></span>

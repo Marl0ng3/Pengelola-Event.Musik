@@ -2,15 +2,6 @@
 @section('heading','Kelola Scanner')
 @section('content')
 <h1 class="text-2xl font-extrabold">Link Scanner</h1>
-@if(session('scanner_url'))
-    <div class="mt-5 rounded-xl border border-blue-light bg-white p-4">
-        <p class="text-sm text-zinc-400">Link baru (hanya tampil sekali):</p>
-        <div class="mt-2 flex gap-2">
-            <input id="scannerUrl" readonly value="{{ session('scanner_url') }}" class="min-w-0 flex-1 rounded-lg border border-blue-light bg-blue-light px-3 py-2 text-sm text-zinc-900">
-            <button onclick="navigator.clipboard.writeText(document.getElementById('scannerUrl').value)" class="rounded-lg bg-violet-500 px-4 text-white">Salin</button>
-        </div>
-    </div>
-@endif
 <div class="mt-6 grid gap-5 md:grid-cols-2">
     @foreach($events as $event)
         <div class="rounded-2xl border border-blue-light bg-white p-5">

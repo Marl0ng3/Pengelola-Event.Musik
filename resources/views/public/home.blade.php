@@ -33,32 +33,34 @@
             </div>
         </div>
 
-        @if($featured)
-            <a href="{{ route('events.show',$featured->slug) }}" class="ui-card-enter group relative mx-auto block aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] border border-violet-200/15 bg-gradient-to-br from-violet-700 via-violet-950 to-ink p-6 shadow-2xl shadow-violet-950/30 transition duration-500 hover:-translate-y-1 hover:border-violet-200/35 sm:p-8">
-                @if($featured->poster)
-                    <img src="{{ asset('storage/'.$featured->poster) }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                @else
-                    <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
-                        <div class="absolute -right-10 top-12 h-64 w-64 rounded-full border border-violet-200/15"></div>
-                        <div class="absolute -right-1 top-20 h-48 w-48 rounded-full border border-violet-200/10"></div>
-                        <div class="absolute bottom-16 left-1/4 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl"></div>
-                    </div>
-                @endif
-                <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-violet-950/10"></div>
-                <div class="relative z-10 flex h-full flex-col justify-between">
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="rounded-full border border-white/15 bg-black/25 px-4 py-2 text-[10px] font-extrabold tracking-[.2em] text-white backdrop-blur-md">PILIHAN PEKAN INI</span>
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/20 text-lg text-white backdrop-blur-md transition duration-300 group-hover:translate-x-1">↗</span>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-[.2em] text-violet-200">{{ $featured->category }} <span class="px-1 text-white/50">·</span> {{ $featured->starts_at->format('d M Y') }}</p>
-                        <h2 class="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">{{ $featured->name }}</h2>
-                        <p class="mt-3 flex items-center gap-2 text-sm text-zinc-200"><span class="text-violet-300">⌖</span>{{ $featured->location }}</p>
-                        <div class="mt-6 h-px bg-gradient-to-r from-violet-300/60 to-transparent"></div>
-                        <p class="mt-4 text-sm font-bold text-white">Lihat detail event <span class="ml-1 text-violet-300">→</span></p>
-                    </div>
+        @if($events->isNotEmpty())
+            <div data-event-carousel role="group" aria-label="Carousel event mendatang" class="ui-card-enter relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] border border-white/25 bg-[#142D3B] shadow-2xl shadow-[#142D3B]/30 transition duration-500 hover:-translate-y-1 hover:border-white/50">
+                @foreach($events as $event)
+                    <a data-event-slide href="{{ route('events.show',$event->slug) }}" aria-hidden="{{ $loop->first ? 'false' : 'true' }}" tabindex="{{ $loop->first ? '0' : '-1' }}" class="event-slide group absolute inset-0 block p-6 sm:p-8 {{ $loop->first ? 'is-active' : '' }}">
+                        <img src="{{ $event->poster_url }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[58%] border-t border-white/20 bg-[#102634]/75 backdrop-blur-sm"></div>
+                        <div class="relative z-10 flex h-full flex-col justify-between">
+                            <span class="w-fit rounded-full border border-white/25 bg-[#102634]/75 px-4 py-2 text-[10px] font-extrabold tracking-[.2em] text-white backdrop-blur-md">EVENT MENDATANG</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-[.2em]">
+                                    <span class="text-[#A8F0FF]">{{ $event->category }}</span>
+                                    <span class="px-1 text-white/60">·</span>
+                                    <span class="text-white">{{ $event->starts_at->format('d M Y · H:i') }} WIB</span>
+                                </p>
+                                <h2 class="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">{{ $event->name }}</h2>
+                                <p class="mt-3 flex items-center gap-2 text-sm font-semibold text-white/90"><span class="text-[#A8F0FF]">⌖</span>{{ $event->location }}</p>
+                                <div class="mt-6 h-px bg-white/35"></div>
+                                <p class="mt-4 text-sm font-bold text-white">Lihat detail event <span class="ml-1 text-[#A8F0FF]">→</span></p>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+                <div class="absolute right-4 top-4 z-20 flex items-center gap-2">
+                    <span data-event-counter class="rounded-full border border-white/20 bg-[#102634]/75 px-3 py-2 text-xs font-bold text-white backdrop-blur-md">1 / {{ $events->count() }}</span>
+                    <button type="button" data-event-previous aria-label="Event sebelumnya" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#102634]/75 text-lg text-white backdrop-blur-md transition hover:bg-[#006F95]">←</button>
+                    <button type="button" data-event-next aria-label="Event berikutnya" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#102634]/75 text-lg text-white backdrop-blur-md transition hover:bg-[#006F95]">→</button>
                 </div>
-            </a>
+            </div>
         @else
             <div class="relative mx-auto flex aspect-[4/5] w-full max-w-md flex-col justify-between overflow-hidden rounded-[2rem] border border-violet-200/15 bg-gradient-to-br from-violet-800/50 via-violet-950/70 to-ink p-8">
                 <div aria-hidden="true" class="absolute -right-12 top-16 h-64 w-64 rounded-full border border-violet-200/10"></div>
@@ -72,6 +74,68 @@
         @endif
     </div>
 </section>
+<style>
+.event-slide{opacity:0;pointer-events:none;transition:opacity .7s ease}
+.event-slide.is-active{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.event-slide{transition:none}}
+</style>
+<script>
+const eventCarousel = document.querySelector('[data-event-carousel]');
+
+if (eventCarousel) {
+    const slides = Array.from(eventCarousel.querySelectorAll('[data-event-slide]'));
+    const counter = eventCarousel.querySelector('[data-event-counter]');
+    let activeSlide = 0;
+    let autoplay;
+
+    function showEventSlide(index) {
+        slides[activeSlide].classList.remove('is-active');
+        slides[activeSlide].setAttribute('aria-hidden', 'true');
+        slides[activeSlide].tabIndex = -1;
+        activeSlide = (index + slides.length) % slides.length;
+        slides[activeSlide].classList.add('is-active');
+        slides[activeSlide].setAttribute('aria-hidden', 'false');
+        slides[activeSlide].tabIndex = 0;
+        counter.textContent = `${activeSlide + 1} / ${slides.length}`;
+    }
+
+    function stopAutoplay() {
+        window.clearInterval(autoplay);
+        autoplay = null;
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        if (
+            slides.length < 2 ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            eventCarousel.matches(':hover') ||
+            eventCarousel.contains(document.activeElement)
+        ) return;
+        autoplay = window.setInterval(() => showEventSlide(activeSlide + 1), 5000);
+    }
+
+    eventCarousel.querySelector('[data-event-previous]').addEventListener('click', () => {
+        showEventSlide(activeSlide - 1);
+        startAutoplay();
+    });
+    eventCarousel.querySelector('[data-event-next]').addEventListener('click', () => {
+        showEventSlide(activeSlide + 1);
+        startAutoplay();
+    });
+    eventCarousel.addEventListener('mouseenter', stopAutoplay);
+    eventCarousel.addEventListener('mouseleave', startAutoplay);
+    eventCarousel.addEventListener('focusin', stopAutoplay);
+    eventCarousel.addEventListener('focusout', event => {
+        if (!(event.relatedTarget instanceof Node) || !eventCarousel.contains(event.relatedTarget)) startAutoplay();
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoplay();
+        else startAutoplay();
+    });
+    startAutoplay();
+}
+</script>
 
 <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -85,25 +149,21 @@
         </a>
     </div>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        @forelse($events->take(6) as $event)
-            <a href="{{ route('events.show',$event->slug) }}" style="animation-delay: {{ min($loop->index * 70, 350) }}ms" class="ui-card-enter group overflow-hidden rounded-2xl border border-white/[.08] bg-ink transition duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-xl hover:shadow-violet-950/20">
-                <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-violet-700/80 via-violet-950 to-ink">
-                    @if($event->poster)
-                        <img src="{{ asset('storage/'.$event->poster) }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                    @else
-                        <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(0,171,228,.22),transparent_35%)]"></div>
-                    @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent"></div>
-                    <span class="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{{ $event->category }}</span>
-                    <span class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">↗</span>
+        @forelse($events->take(12) as $event)
+            <a href="{{ route('events.show',$event->slug) }}" style="animation-delay: {{ min($loop->index * 70, 350) }}ms" class="ui-card-enter group overflow-hidden rounded-2xl border border-[#D7E3EC] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#00ABE4]/60 hover:shadow-xl hover:shadow-[#142D3B]/10">
+                <div class="relative aspect-[16/10] overflow-hidden bg-[#142D3B]">
+                    <img src="{{ $event->poster_url }}" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div aria-hidden="true" class="absolute inset-0 bg-[#102634]/10 transition-colors duration-300 group-hover:bg-[#102634]/20"></div>
+                    <span class="absolute bottom-4 left-4 rounded-full border border-white/25 bg-[#102634]/75 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{{ $event->category }}</span>
+                    <span class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#102634]/70 text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">↗</span>
                 </div>
                 <div class="p-5">
-                    <p class="text-xs font-bold tracking-wide text-violet-300">{{ $event->starts_at->format('d M Y · H:i') }}</p>
-                    <h3 class="mt-2 text-lg font-extrabold leading-snug text-white transition group-hover:text-violet-100">{{ $event->name }}</h3>
-                    <p class="mt-2 text-sm text-zinc-400">{{ $event->location }}</p>
-                    <div class="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 text-sm">
-                        <span class="text-zinc-500">Lihat detail event</span>
-                        <span class="text-violet-300 transition-transform group-hover:translate-x-1">→</span>
+                    <p class="text-xs font-bold tracking-wide text-[#006F95]">{{ $event->starts_at->format('d M Y · H:i') }} WIB</p>
+                    <h3 class="mt-2 text-lg font-extrabold leading-snug text-zinc-900 transition group-hover:text-[#006F95]">{{ $event->name }}</h3>
+                    <p class="mt-2 text-sm text-zinc-600">{{ $event->location }}</p>
+                    <div class="mt-5 flex items-center justify-between border-t border-zinc-300 pt-4 text-sm">
+                        <span class="text-zinc-600">Lihat detail event</span>
+                        <span class="text-[#006F95] transition-transform group-hover:translate-x-1">→</span>
                     </div>
                 </div>
             </a>

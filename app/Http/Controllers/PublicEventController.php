@@ -21,10 +21,9 @@ class PublicEventController extends Controller
 {
     public function home()
     {
-        $featured = Event::where('status', 'published')->with('ticketCategories')->latest()->first();
         $events = Event::where('status', 'published')->with('ticketCategories')->where('starts_at', '>', now())->orderBy('starts_at')->get();
 
-        return view('public.home', compact('featured', 'events'));
+        return view('public.home', compact('events'));
     }
 
     public function about()
@@ -104,7 +103,9 @@ class PublicEventController extends Controller
             'email' => 'required|email:rfc|max:150',
             'phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9][0-9\s().-]{7,18}$/'],
             'ticket_category_id' => 'required|integer',
-            'quantity' => 'required|integer|min:1',
+            'quantity' => 'required|integer|min:1|max:10',
+        ], [
+            'quantity.max' => 'Maksimal pembelian adalah 10 tiket per event.',
         ]);
 
         if (strlen(preg_replace('/\D/', '', $validated['phone'])) < 8 || strlen(preg_replace('/\D/', '', $validated['phone'])) > 15) {
@@ -112,7 +113,20 @@ class PublicEventController extends Controller
         }
 
         $registration = DB::transaction(function () use ($event, $validated, $tickets) {
+            Event::whereKey($event->id)->lockForUpdate()->firstOrFail();
             $category = TicketCategory::whereKey($validated['ticket_category_id'])->where('event_id', $event->id)->where('is_active', true)->lockForUpdate()->firstOrFail();
+            $alreadyPurchased = Ticket::where('event_id', $event->id)
+                ->whereIn('status', ['active', 'used'])
+                ->whereHas('attendee', fn ($query) => $query->whereRaw('LOWER(email) = ?', [strtolower($validated['email'])]))
+                ->whereHas('registration', fn ($query) => $query->where('status', 'active'))
+                ->count();
+
+            if ($alreadyPurchased + $validated['quantity'] > 10) {
+                throw ValidationException::withMessages([
+                    'quantity' => "Maksimal 10 tiket per email untuk satu event. Email ini sudah menggunakan {$alreadyPurchased} tiket.",
+                ]);
+            }
+
             if ($category->remaining < $validated['quantity']) {
                 throw ValidationException::withMessages(['quantity' => 'Seat tersedia tidak mencukupi.']);
             }
