@@ -7,13 +7,13 @@
         <p>Kode registrasi: <strong>{{ $registration->code }}</strong></p>
 
         @foreach($registration->tickets as $ticket)
-            <div style="background:#FFFFFF;border:1px solid #00ABE4;border-radius:16px;padding:16px;margin-top:12px">
+            <div style="background:#FFFFFF;border:1px solid #00ABE4;border-radius:16px;padding:16px;margin-top:12px;text-align:center">
                 @if($ticket->qr_path)
-                    <img src="{{ $message->embed(storage_path('app/public/'.$ticket->qr_path)) }}" alt="QR E-Ticket {{ $ticket->code }}" style="width:180px;height:180px;display:block;margin-bottom:12px">
+                    <img src="{{ $message->embed(storage_path('app/public/'.$ticket->qr_path)) }}" alt="QR E-Ticket {{ $ticket->code }}" style="width:180px;height:180px;display:block;margin:0 auto 12px">
                 @endif
-                <p><strong>{{ $ticket->code }}</strong></p>
-                <p>{{ $ticket->ticketCategory->name }} · Seat {{ $ticket->seat_number }}</p>
-                <p>{{ $registration->attendee->name }} · {{ $registration->attendee->email }}</p>
+                <p style="text-align:center"><strong>{{ $ticket->code }}</strong></p>
+                <p style="text-align:center">{{ $ticket->ticketCategory->name }} · Seat {{ $ticket->seat_number }}</p>
+                <p style="text-align:center">{{ $registration->attendee->name }} · {{ $registration->attendee->email }}</p>
             </div>
         @endforeach
 
